@@ -10,7 +10,7 @@ app = FastAPI(title="UIDAI Admin Analytics API")
 # Allow React frontend to access API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],   # OK for hackathon
+    allow_origins=["https://aadhar-insights.vercel.app","*"],   # OK for hackathon
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
