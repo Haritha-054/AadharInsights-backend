@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
+from pathlib import Path
 
 
 # Create app
@@ -16,7 +17,9 @@ app.add_middleware(
 )
 
 # Load analytics data (read-only)
-DATA_PATH = r"C:\Users\pavan\OneDrive\Desktop\aadhar-analytics-new user\aadhar-analytics-new\aadhar-analytics-new\aadhar-analytics\output\admin_decision_dashboard.csv"
+# Load analytics data (read-only)
+CMD_DIR = Path(__file__).parent
+DATA_PATH = CMD_DIR / "output" / "admin_decision_dashboard.csv"
 
 df = pd.read_csv(DATA_PATH)
 
@@ -164,7 +167,7 @@ def friction_age_analysis():
             return CANONICAL_STATES.get(key, raw)
 
         # Use correct path relative to backend or absolute
-        base_path = Path(__file__).parent.parent / "output" / "enrol_monthly.csv"
+        base_path = Path(__file__).parent / "output" / "enrol_monthly.csv"
         enrol = pd.read_csv(str(base_path))
 
         # Melt age columns into long format
